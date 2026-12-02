@@ -603,7 +603,7 @@ export default function App() {
                 <TabsContent value="source">
                   <div className="doc-links">
                     <a
-                      href={`/r/${block[0]}.json`}
+                      href={`${import.meta.env.BASE_URL}r/${block[0]}.json`}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -617,11 +617,11 @@ export default function App() {
                 <TabsContent value="usage">
                   <section className="section">
                     <h2>Installation</h2>
-                    <Code>{`npx shadcn@latest add ${location.origin}/r/${block[0]}.json`}</Code>
+                    <Code>{`npx shadcn@latest add ${new URL(`${import.meta.env.BASE_URL}r/${block[0]}.json`, location.href).href}`}</Code>
                     <div className="doc-links">
                       <a href="#page-layout">Page layout guide</a>
                       <a
-                        href="/docs/BLOCKS.md"
+                        href={`${import.meta.env.BASE_URL}docs/BLOCKS.md`}
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -670,7 +670,7 @@ export default function App() {
                 <TabsContent value="example">
                   <section className="section">
                     <h2>Installation</h2>
-                    <Code>{`npx shadcn@latest add ${location.origin}/r/${selected[0]}.json`}</Code>
+                    <Code>{`npx shadcn@latest add ${new URL(`${import.meta.env.BASE_URL}r/${selected[0]}.json`, location.href).href}`}</Code>
                     <div className="doc-links">
                       <a href="#getting-started">Full installation guide</a>
                       {[
@@ -685,7 +685,7 @@ export default function App() {
                       )}
                       {["sheet", "accordion"].includes(selected[0]) && (
                         <a
-                          href="/docs/DISCLOSURES.md"
+                          href={`${import.meta.env.BASE_URL}docs/DISCLOSURES.md`}
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -694,7 +694,7 @@ export default function App() {
                       )}
                       {selected[0] === "horizontal-panels" && (
                         <a
-                          href="/docs/PANELS.md"
+                          href={`${import.meta.env.BASE_URL}docs/PANELS.md`}
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -702,7 +702,7 @@ export default function App() {
                         </a>
                       )}
                       <a
-                        href="/docs/ESSENTIALS.md"
+                        href={`${import.meta.env.BASE_URL}docs/ESSENTIALS.md`}
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -725,7 +725,7 @@ export default function App() {
                 <TabsContent value="source">
                   <div className="doc-links">
                     <a
-                      href={`/r/${selected[0]}.json`}
+                      href={`${import.meta.env.BASE_URL}r/${selected[0]}.json`}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -735,7 +735,7 @@ export default function App() {
                   <Code>{raw[`./components/ui/${selected[0]}.tsx`]}</Code>
                   {["sheet", "accordion"].includes(selected[0]) && (
                     <a
-                      href="/docs/DISCLOSURES.md"
+                      href={`${import.meta.env.BASE_URL}docs/DISCLOSURES.md`}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -803,7 +803,10 @@ export default function App() {
                     '<div className="bg-card text-card-foreground border border-border">\n  <p className="text-muted-foreground">Supporting information</p>\n</div>\n\n/* Framework-independent CSS */\n.panel { background: var(--card); color: var(--foreground); }'
                   }
                 </Code>
-                <a className="text-link" href="/r/ipsos-kit.json">
+                <a
+                  className="text-link"
+                  href={`${import.meta.env.BASE_URL}r/ipsos-kit.json`}
+                >
                   Inspect all source tokens and mappings
                 </a>
               </section>
@@ -874,14 +877,22 @@ export default function App() {
                 description="Practical instructions, versioned with the source. Available to every contributor and AI agent."
               />
               <div className="doc-links">
-                <a href={`/docs/${guide[2]}`} target="_blank" rel="noreferrer">
+                <a
+                  href={`${import.meta.env.BASE_URL}docs/${guide[2]}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Read raw Markdown <ExternalLink size={13} />
                 </a>
-                <a href="/AGENTS.md" target="_blank" rel="noreferrer">
+                <a
+                  href={`${import.meta.env.BASE_URL}AGENTS.md`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   AI instructions
                 </a>
                 <a
-                  href="/docs/consumer-manifest.example.json"
+                  href={`${import.meta.env.BASE_URL}docs/consumer-manifest.example.json`}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -904,10 +915,18 @@ export default function App() {
               </div>
               <Markdown text={changelog["../CHANGELOG.md"]} />
               <div className="doc-links">
-                <a href="/docs/releases.json" target="_blank" rel="noreferrer">
+                <a
+                  href={`${import.meta.env.BASE_URL}docs/releases.json`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Machine-readable release history
                 </a>
-                <a href="/CHANGELOG.md" target="_blank" rel="noreferrer">
+                <a
+                  href={`${import.meta.env.BASE_URL}CHANGELOG.md`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Raw changelog
                 </a>
               </div>
@@ -923,7 +942,11 @@ export default function App() {
             <span>
               Ipsos UI Kit <span> / </span> v{pkg.version}
             </span>
-            <a href="/AGENTS.md" target="_blank" rel="noreferrer">
+            <a
+              href={`${import.meta.env.BASE_URL}AGENTS.md`}
+              target="_blank"
+              rel="noreferrer"
+            >
               For AI agents
             </a>
             <a href="#contributing">Help improve the kit</a>

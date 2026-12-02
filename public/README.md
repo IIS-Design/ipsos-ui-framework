@@ -69,3 +69,12 @@ See [Project template](docs/PROJECT-TEMPLATE.md).
 Run `npm run project:compare -- /absolute/path/to/consumer` from this checkout.
 The read-only report classifies upstream/local changes, additions and dependencies.
 See [Comparison workflow](docs/COMPARING.md). It does not apply updates.
+
+## Host under a subpath
+
+The catalog uses relative asset and public-file URLs, supporting both `/` and a
+mount such as `/ipsos-ui-framework/` without changing component source. Always use
+the trailing slash; redirect the slashless URL at the proxy. Configure the reverse
+proxy to strip `/ipsos-ui-framework` before forwarding requests to the static server,
+which serves the contents of `dist/` at its root. Keep Publish Directory as `/dist`.
+Installation commands shown in the catalog include its current mount path.

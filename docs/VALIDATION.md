@@ -1,5 +1,19 @@
 # Delivery validation
 
+## Catalog subpath hosting — December 2, 2026
+
+- Fixed root-relative asset, public-document and registry URLs after a deployed
+  catalog under `/ipsos-ui-framework/` returned HTML referencing `/assets/`.
+- npm run check passed TypeScript, the production build and all 17 tests.
+- A local production build rendered in a browser at both `/` and
+  `/ipsos-ui-framework/`. Button usage showed a subpath-prefixed CLI command,
+  source/documentation links retained the prefix and Enter activated Source code.
+  Captured browser error logs were empty during this sample.
+- Mobile layout was not rechecked; this change adjusts URLs without changing layout.
+  Production proxy routing remains to be verified after redeployment.
+- No reusable component or registry payload source changes.
+
+
 ## Version 0.10.0 — December 1, 2026
 
 Status: prepared locally. Existing applications remain unchanged.

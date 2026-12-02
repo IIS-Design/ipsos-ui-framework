@@ -1,5 +1,13 @@
 # Changelog
 
+## Catalog subpath hosting fix — 2026-12-02
+
+- Generate relative catalog assets so root and subpath deployments both load.
+- Resolve documentation, registry links and install commands from the catalog base.
+- Component APIs and consumer source remain unchanged. Redeploy the catalog and serve
+  subpath URLs with a trailing slash; strip the prefix before forwarding to Nginx.
+
+
 ## 0.10.0 — 2026-12-01 — Prepared locally
 
 - Add generic DataTable with numeric/text sorting, current-page selection, pagination,
