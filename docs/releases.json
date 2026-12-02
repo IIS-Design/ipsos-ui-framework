@@ -1,0 +1,319 @@
+{
+  "releases": [
+    {
+      "version": "0.10.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.9.0",
+      "changedPaths": [
+        "src/components/ui/data-table.tsx",
+        "src/components/ui/chart.tsx",
+        "src/lib/data-table-utils.ts",
+        "src/lib/chart-utils.ts",
+        "src/examples/",
+        "src/essentials.tsx",
+        "tests/",
+        "docs/",
+        "README.md",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json",
+        "scripts/create-project.mjs",
+        "scripts/verify-consumer.mjs"
+      ],
+      "affectedComponents": [
+        "data-table",
+        "chart"
+      ],
+      "affectedBlocks": [],
+      "compatibility": "Additive data-table and chart components, no new runtime dependencies.",
+      "migration": "Read docs/DATA-DISPLAY.md. Adopt the components and transitive helpers explicitly; consumer data/services remain application-owned."
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.8.0",
+      "changedPaths": [
+        "src/components/ui/site-navigation.tsx",
+        "src/components/blocks/application-shell.tsx",
+        "src/examples/",
+        "src/essentials.tsx",
+        "templates/react-vite/src/App.tsx",
+        "tests/",
+        "docs/",
+        "README.md",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json"
+      ],
+      "affectedComponents": [
+        "site-navigation"
+      ],
+      "affectedBlocks": [
+        "application-shell"
+      ],
+      "compatibility": "Additive grouped navigation props on ApplicationShell. Existing custom header navigation remains supported.",
+      "migration": "Read docs/NAVIGATION.md. Pass real groups and activeHref from the consumer router; new projects include grouped sidebar/mobile navigation. Existing consumers adopt deliberately."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.7.0",
+      "changedPaths": [
+        "src/components/ui/sheet.tsx",
+        "src/components/ui/accordion.tsx",
+        "src/examples/sheet.tsx",
+        "src/examples/accordion.tsx",
+        "src/essentials.tsx",
+        "docs/",
+        "README.md",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "tests/create-project.test.mjs",
+        "scripts/verify-consumer.mjs",
+        "package.json",
+        "package-lock.json"
+      ],
+      "affectedComponents": [
+        "sheet",
+        "accordion"
+      ],
+      "affectedBlocks": [],
+      "compatibility": "Additive Sheet and Accordion using existing Radix dependency. Existing APIs unchanged.",
+      "migration": "Install selected registry items or use a newly generated project. Existing consumers must deliberately adopt new files. Read docs/DISCLOSURES.md."
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.6.0",
+      "changedPaths": [
+        "scripts/compare-project.mjs",
+        "tests/compare-project.test.mjs",
+        "docs/",
+        "AGENTS.md",
+        "README.md",
+        "CHANGELOG.md",
+        "src/App.tsx",
+        "package.json",
+        "package-lock.json"
+      ],
+      "affectedComponents": [],
+      "affectedBlocks": [],
+      "compatibility": "Additive read-only comparison tool. No consumer source or manifest is changed.",
+      "migration": "Read docs/COMPARING.md. Existing valid manifests are supported; missing baselines need an audit. Reports are review input, not automatic upgrades."
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.5.0",
+      "changedPaths": [
+        "templates/react-vite/",
+        "scripts/create-project.mjs",
+        "tests/create-project.test.mjs",
+        "src/App.tsx",
+        "src/catalog/",
+        "src/catalog.css",
+        "AGENTS.md",
+        "docs/",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json"
+      ],
+      "affectedComponents": [],
+      "affectedBlocks": [],
+      "compatibility": "Additive local project generator; existing consumer UI APIs unchanged. Catalog refinements since 0.5.0 are included.",
+      "migration": "Existing consumers do not run the generator over their repositories. Read docs/PROJECT-TEMPLATE.md for new directories and preserve customized files during updates."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.4.0",
+      "changedPaths": [
+        "src/components/ui/page-width.tsx",
+        "src/components/blocks/application-shell.tsx",
+        "src/examples/",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/catalog.css",
+        "src/essentials.tsx",
+        "src/blocks.tsx",
+        "scripts/verify-consumer.mjs",
+        "docs/",
+        "AGENTS.md",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json"
+      ],
+      "affectedComponents": [
+        "page-width"
+      ],
+      "affectedBlocks": [
+        "application-shell"
+      ],
+      "compatibility": "Additive page-width controls and starting shell. Existing component APIs preserved. Catalog navigation and panel example simplified.",
+      "migration": "Read docs/MIGRATING-0.5.md and docs/PAGE-LAYOUT.md. New projects mount ApplicationShell once; existing shells adopt provider, toggle and width variable explicitly."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.3.0",
+      "changedPaths": [
+        "src/components/ui/select.tsx",
+        "src/components/ui/combobox.tsx",
+        "src/components/ui/multi-select.tsx",
+        "src/components/ui/dropdown-menu.tsx",
+        "src/components/ui/form-control.ts",
+        "src/lib/choice-options.ts",
+        "src/examples/",
+        "src/catalog.tsx",
+        "src/essentials.tsx",
+        "src/App.tsx",
+        "tests/choice-options.test.mjs",
+        "docs/",
+        "AGENTS.md",
+        "README.md",
+        "package.json",
+        "package-lock.json",
+        "src/components/ui/field.tsx"
+      ],
+      "affectedComponents": [
+        "select",
+        "combobox",
+        "multi-select",
+        "dropdown-menu",
+        "field"
+      ],
+      "affectedBlocks": [],
+      "compatibility": "Existing APIs preserved with documented visual changes. Combobox search changes from fuzzy ranking to stable case/accent-insensitive substring matching. MultiSelect commits immediately.",
+      "migration": "Read docs/MIGRATING-0.4.md and docs/SELECTION-CONTROLS.md. Adopt shared styles and choice-options.ts with the affected controls; review local search/overlay customizations."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.2.0",
+      "changedPaths": [
+        "src/components/ui/horizontal-panels.tsx",
+        "src/components/ui/horizontal-panels.module.css",
+        "src/lib/panel-sizing.ts",
+        "src/examples/horizontal-panels.tsx",
+        "src/essentials.tsx",
+        "src/App.tsx",
+        "src/catalog.css",
+        "scripts/build-registry.mjs",
+        "scripts/verify-consumer.mjs",
+        "tests/",
+        "docs/",
+        "README.md",
+        "AGENTS.md",
+        "package.json",
+        "package-lock.json"
+      ],
+      "affectedComponents": [
+        "horizontal-panels"
+      ],
+      "affectedBlocks": [],
+      "compatibility": "Additive. Existing kit component APIs and theme defaults are preserved. Supplier-derived panels include documented sizing, focus and responsive adaptations.",
+      "migration": "Read docs/MIGRATING-0.3.md and docs/PANELS.md. Install the CSS module and sizing helper with the component; preserve local consumer customizations."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": "0.1.0",
+      "changedPaths": [
+        "src/components/ui/",
+        "src/components/blocks/",
+        "src/examples/",
+        "src/catalog.tsx",
+        "src/essentials.tsx",
+        "src/blocks.tsx",
+        "src/App.tsx",
+        "scripts/build-registry.mjs",
+        "scripts/verify-consumer.mjs",
+        "tests/",
+        "package.json",
+        "package-lock.json",
+        "docs/",
+        "AGENTS.md",
+        "README.md",
+        "src/catalog.css"
+      ],
+      "affectedComponents": [
+        "textarea",
+        "label",
+        "field",
+        "tooltip",
+        "alert",
+        "empty",
+        "spinner",
+        "progress",
+        "pagination",
+        "combobox",
+        "calendar",
+        "date-picker"
+      ],
+      "affectedBlocks": [
+        "filtered-list",
+        "edit-form"
+      ],
+      "compatibility": "Additive. Existing 0.1.0 primitive APIs and visual defaults are preserved. New dependencies apply only to adopted components. Full-kit registry now includes both blocks.",
+      "migration": "Read docs/MIGRATING-0.2.md, docs/ESSENTIALS.md and docs/BLOCKS.md. Review shared files during installation; preserve local overrides.",
+      "catalogNotes": [
+        "Removed the repeated accessibility advisory from component pages; general rules remain in docs/ARCHITECTURE.md and AGENTS.md.",
+        "Simplified the header to Ipsos UI Kit without an icon; removed the right-hand outline and repeated block integration notices.",
+        "Completed sampled mobile verification and added Roadmap navigation. Supplier expandable/collapsible panels with draggable width adjustment are planned next; not yet included in the kit."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "status": "prepared-locally",
+      "baseVersion": null,
+      "changedPaths": [
+        "src/components/ui/",
+        "src/lib/utils.ts",
+        "src/styles/",
+        "src/App.tsx",
+        "src/catalog.tsx",
+        "docs/",
+        "AGENTS.md",
+        "scripts/build-registry.mjs"
+      ],
+      "affectedComponents": [
+        "button",
+        "input",
+        "badge",
+        "card",
+        "tabs",
+        "dialog",
+        "select",
+        "checkbox",
+        "switch",
+        "radio-group",
+        "table",
+        "separator",
+        "skeleton",
+        "alert-dialog",
+        "popover",
+        "dropdown-menu",
+        "collapsible",
+        "field-error",
+        "password-input",
+        "breadcrumb"
+      ],
+      "compatibility": "Initial light-theme baseline. React and Tailwind 4. Consumer-owned source.",
+      "migration": "Read docs/ADOPTING.md and record an exact commit and per-file hashes. No automatic consumer upgrades."
+    }
+  ]
+}

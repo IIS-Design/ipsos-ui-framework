@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "card",
+  "description": "Ipsos UI Kit 0.10.0. Light corporate theme, React and Tailwind 4.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/card.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Card({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card\"\n      className={cn(\n        \"flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-header\"\n      className={cn(\n        \"@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-title\"\n      className={cn(\"leading-none font-semibold\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-description\"\n      className={cn(\"text-sm text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardAction({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-action\"\n      className={cn(\n        \"col-start-2 row-span-2 row-start-1 self-start justify-self-end\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-content\"\n      className={cn(\"px-6\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn(\"flex items-center px-6 [.border-t]:pt-6\", className)}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Card,\n  CardHeader,\n  CardFooter,\n  CardTitle,\n  CardAction,\n  CardDescription,\n  CardContent,\n};\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "type": "registry:file",
+      "target": "src/styles/tokens.css",
+      "content": "/* Ipsos UI Kit: framework-independent light theme. */\n:root {\n  color-scheme: light;\n  --background: #f8fafc;\n  --foreground: #172033;\n  --card: #ffffff;\n  --card-foreground: #172033;\n  --primary: #174ea6;\n  --primary-foreground: #ffffff;\n  --muted: #eef2f7;\n  --muted-foreground: #536176;\n  --border: #d8dee8;\n  --ring: #174ea6;\n  --popover: #ffffff;\n  --popover-foreground: #172033;\n  --accent: #eef2f7;\n  --accent-foreground: #172033;\n  --secondary: #eef2f7;\n  --secondary-foreground: #172033;\n  --input: #b8c3d2;\n  --destructive: #be123c;\n}\n"
+    },
+    {
+      "path": "src/styles/ui.css",
+      "type": "registry:file",
+      "target": "src/styles/ui.css",
+      "content": "@import \"tailwindcss\";\n@import \"./tokens.css\";\n@custom-variant dark (&:where(.dark, .dark *));\n@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-border: var(--border);\n  --color-ring: var(--ring);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-input: var(--input);\n  --color-destructive: var(--destructive);\n  --font-sans: Arial, Helvetica, sans-serif;\n}\n\n@layer base {\n  * {\n    border-color: var(--border);\n  }\n  body {\n    margin: 0;\n    color: var(--foreground);\n    background: var(--background);\n    font-family: Arial, Helvetica, sans-serif;\n    font-size: 14px;\n    line-height: 1.5;\n  }\n  :focus-visible {\n    outline: 3px solid var(--ring);\n    outline-offset: 2px;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\n  select:not(:disabled) {\n    cursor: pointer;\n  }\n}\n.portal-date-input {\n  position: relative;\n  display: block;\n}\n.portal-date-input::-webkit-calendar-picker-indicator {\n  position: absolute;\n  top: 0;\n  right: 0;\n  width: 2.5rem;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n"
+    }
+  ]
+}

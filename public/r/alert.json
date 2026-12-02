@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "alert",
+  "description": "Ipsos UI Kit 0.10.0. Light corporate theme, React and Tailwind 4.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\nexport function Alert({\n  className,\n  variant = \"default\",\n  role = \"status\",\n  ...props\n}: ComponentProps<\"div\"> & {\n  variant?: \"default\" | \"destructive\" | \"success\";\n}) {\n  return (\n    <div\n      role={role}\n      className={cn(\n        \"grid gap-1 rounded-md border bg-card p-4 text-sm\",\n        variant === \"destructive\" && \"border-destructive/40 text-destructive\",\n        variant === \"success\" && \"border-emerald-700/40 text-emerald-800\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\nexport function AlertTitle({ className, ...props }: ComponentProps<\"h3\">) {\n  return <h3 className={cn(\"font-semibold\", className)} {...props} />;\n}\nexport function AlertDescription({ className, ...props }: ComponentProps<\"p\">) {\n  return <p className={cn(\"leading-relaxed\", className)} {...props} />;\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "type": "registry:file",
+      "target": "src/styles/tokens.css",
+      "content": "/* Ipsos UI Kit: framework-independent light theme. */\n:root {\n  color-scheme: light;\n  --background: #f8fafc;\n  --foreground: #172033;\n  --card: #ffffff;\n  --card-foreground: #172033;\n  --primary: #174ea6;\n  --primary-foreground: #ffffff;\n  --muted: #eef2f7;\n  --muted-foreground: #536176;\n  --border: #d8dee8;\n  --ring: #174ea6;\n  --popover: #ffffff;\n  --popover-foreground: #172033;\n  --accent: #eef2f7;\n  --accent-foreground: #172033;\n  --secondary: #eef2f7;\n  --secondary-foreground: #172033;\n  --input: #b8c3d2;\n  --destructive: #be123c;\n}\n"
+    },
+    {
+      "path": "src/styles/ui.css",
+      "type": "registry:file",
+      "target": "src/styles/ui.css",
+      "content": "@import \"tailwindcss\";\n@import \"./tokens.css\";\n@custom-variant dark (&:where(.dark, .dark *));\n@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-border: var(--border);\n  --color-ring: var(--ring);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-input: var(--input);\n  --color-destructive: var(--destructive);\n  --font-sans: Arial, Helvetica, sans-serif;\n}\n\n@layer base {\n  * {\n    border-color: var(--border);\n  }\n  body {\n    margin: 0;\n    color: var(--foreground);\n    background: var(--background);\n    font-family: Arial, Helvetica, sans-serif;\n    font-size: 14px;\n    line-height: 1.5;\n  }\n  :focus-visible {\n    outline: 3px solid var(--ring);\n    outline-offset: 2px;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\n  select:not(:disabled) {\n    cursor: pointer;\n  }\n}\n.portal-date-input {\n  position: relative;\n  display: block;\n}\n.portal-date-input::-webkit-calendar-picker-indicator {\n  position: absolute;\n  top: 0;\n  right: 0;\n  width: 2.5rem;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n"
+    }
+  ]
+}

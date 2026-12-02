@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:ui",
+  "title": "dropdown-menu",
+  "description": "Ipsos UI Kit 0.10.0. Light corporate theme, React and Tailwind 4.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.61.0",
+    "radix-ui@^1.8.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport type { ComponentProps } from \"react\";\nimport { DropdownMenu as Primitive } from \"radix-ui\";\nimport { Check, Circle } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport {\n  choiceContentStyles,\n  choiceItemStyles,\n} from \"@/components/ui/form-control\";\nexport const DropdownMenu = Primitive.Root;\nexport const DropdownMenuTrigger = Primitive.Trigger;\nexport const DropdownMenuGroup = Primitive.Group;\nexport const DropdownMenuRadioGroup = Primitive.RadioGroup;\nexport function DropdownMenuContent({\n  className,\n  align = \"end\",\n  sideOffset = 4,\n  collisionPadding = 12,\n  ...props\n}: ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.Content\n        align={align}\n        sideOffset={sideOffset}\n        collisionPadding={collisionPadding}\n        className={cn(\n          choiceContentStyles,\n          \"max-h-(--radix-dropdown-menu-content-available-height) min-w-48 max-w-[calc(100vw-24px)] overflow-y-auto p-1 text-sm\",\n          className,\n        )}\n        {...props}\n      />\n    </Primitive.Portal>\n  );\n}\nexport function DropdownMenuItem({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Item>) {\n  return (\n    <Primitive.Item\n      className={cn(choiceItemStyles, \"justify-start\", className)}\n      {...props}\n    />\n  );\n}\nexport function DropdownMenuLabel({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Label>) {\n  return (\n    <Primitive.Label\n      className={cn(\n        \"px-3 py-2 text-xs font-medium text-muted-foreground\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\nexport function DropdownMenuCheckboxItem({\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof Primitive.CheckboxItem>) {\n  return (\n    <Primitive.CheckboxItem\n      className={cn(choiceItemStyles, \"pr-9\", className)}\n      {...props}\n    >\n      {children}\n      <span className=\"absolute right-3 grid size-4 place-items-center\">\n        <Primitive.ItemIndicator>\n          <Check aria-hidden=\"true\" className=\"size-4\" />\n        </Primitive.ItemIndicator>\n      </span>\n    </Primitive.CheckboxItem>\n  );\n}\nexport function DropdownMenuRadioItem({\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof Primitive.RadioItem>) {\n  return (\n    <Primitive.RadioItem\n      className={cn(choiceItemStyles, \"pr-9\", className)}\n      {...props}\n    >\n      {children}\n      <span className=\"absolute right-3 grid size-4 place-items-center\">\n        <Primitive.ItemIndicator>\n          <Circle aria-hidden=\"true\" className=\"size-2 fill-current\" />\n        </Primitive.ItemIndicator>\n      </span>\n    </Primitive.RadioItem>\n  );\n}\nexport function DropdownMenuSeparator() {\n  return <Primitive.Separator className=\"my-1 h-px bg-border\" />;\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "src/components/ui/form-control.ts",
+      "type": "registry:ui",
+      "content": "/** Shared flat, 40px text/select/combobox/date-trigger treatment. */\nexport const formControlStyles =\n  \"h-10 rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground shadow-none transition-colors placeholder:text-muted-foreground hover:border-slate-400 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-input aria-invalid:border-destructive aria-invalid:ring-destructive/20\";\n\n/** Shared choice-control geometry. Keep the caret separate from the value's shrinking area. */\nexport const choiceTriggerStyles =\n  \"group flex w-full min-w-0 items-center justify-between gap-2 text-left font-normal\";\nexport const choiceIndicatorStyles =\n  \"size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180\";\nexport const choiceContentStyles =\n  \"z-80 overflow-hidden rounded-md border border-input bg-popover text-popover-foreground shadow-md\";\nexport const choiceItemStyles =\n  \"relative flex min-h-10 w-full min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm outline-none hover:bg-accent focus-visible:bg-accent focus-within:bg-accent data-highlighted:bg-accent data-[selected=true]:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50\";\n"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "type": "registry:file",
+      "target": "src/styles/tokens.css",
+      "content": "/* Ipsos UI Kit: framework-independent light theme. */\n:root {\n  color-scheme: light;\n  --background: #f8fafc;\n  --foreground: #172033;\n  --card: #ffffff;\n  --card-foreground: #172033;\n  --primary: #174ea6;\n  --primary-foreground: #ffffff;\n  --muted: #eef2f7;\n  --muted-foreground: #536176;\n  --border: #d8dee8;\n  --ring: #174ea6;\n  --popover: #ffffff;\n  --popover-foreground: #172033;\n  --accent: #eef2f7;\n  --accent-foreground: #172033;\n  --secondary: #eef2f7;\n  --secondary-foreground: #172033;\n  --input: #b8c3d2;\n  --destructive: #be123c;\n}\n"
+    },
+    {
+      "path": "src/styles/ui.css",
+      "type": "registry:file",
+      "target": "src/styles/ui.css",
+      "content": "@import \"tailwindcss\";\n@import \"./tokens.css\";\n@custom-variant dark (&:where(.dark, .dark *));\n@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-border: var(--border);\n  --color-ring: var(--ring);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-input: var(--input);\n  --color-destructive: var(--destructive);\n  --font-sans: Arial, Helvetica, sans-serif;\n}\n\n@layer base {\n  * {\n    border-color: var(--border);\n  }\n  body {\n    margin: 0;\n    color: var(--foreground);\n    background: var(--background);\n    font-family: Arial, Helvetica, sans-serif;\n    font-size: 14px;\n    line-height: 1.5;\n  }\n  :focus-visible {\n    outline: 3px solid var(--ring);\n    outline-offset: 2px;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\n  select:not(:disabled) {\n    cursor: pointer;\n  }\n}\n.portal-date-input {\n  position: relative;\n  display: block;\n}\n.portal-date-input::-webkit-calendar-picker-indicator {\n  position: absolute;\n  top: 0;\n  right: 0;\n  width: 2.5rem;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$comment": "Example only. Replace placeholders with verified values; add every imported file.",
+  "kit": "ipsos-ui-framework",
+  "repository": "REPLACE_WITH_ACTUAL_GIT_REMOTE",
+  "version": "0.6.0",
+  "sourceCommit": "REPLACE_WITH_EXACT_COMMIT",
+  "adoptedAt": "REPLACE_WITH_ISO_DATE",
+  "components": ["button"],
+  "files": [
+    {
+      "upstreamPath": "src/components/ui/button.tsx",
+      "localPath": "src/components/ui/button.tsx",
+      "sourceCommit": "REPLACE_WITH_EXACT_COMMIT",
+      "upstreamSha256": "REPLACE_WITH_SHA256_OF_UPSTREAM_FILE",
+      "localChanges": [],
+      "skippedChanges": []
+    }
+  ],
+  "notes": [
+    "Also record utils.ts, form-control.ts when needed, tokens.css and ui.css."
+  ]
+}

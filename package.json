@@ -1,0 +1,37 @@
+{
+  "name": "ipsos-ui-framework",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run registry:build && npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "registry:build": "node scripts/build-registry.mjs",
+    "check": "npm run build && node --experimental-strip-types --test tests/*.test.mjs",
+    "project:create": "node scripts/create-project.mjs",
+    "project:compare": "node scripts/compare-project.mjs"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.61.0",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-day-picker": "^9.14.0",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.1",
+    "shiki": "^4.6.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0"
+  }
+}

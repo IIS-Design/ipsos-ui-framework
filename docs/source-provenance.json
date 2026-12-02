@@ -1,0 +1,164 @@
+{
+  "sourceProject": "ipsos-supplier-site",
+  "sourceCommit": "7b1baf48065f8a5aee783c05cbea4999330336a1",
+  "date": "2026-12-01",
+  "workingTree": "clean at extraction verification",
+  "files": [
+    {
+      "path": "src/components/ui/alert-dialog.tsx",
+      "upstreamSha256": "9f7540f394c8f3e2c1e845345d4d8a1f59a3f8d4f9c19dbe01a78d5b87eb0f77",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "upstreamSha256": "8c7cd1096d7fffcc3853ecccd0d476ac19f85061e85c43b637c9a60e2bc7a5d4",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/breadcrumb.tsx",
+      "upstreamSha256": "77c027be0c8b0800573893aa0086285103c0b1a60c6d0ef3ce68d120b61b1ed0",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "upstreamSha256": "c18b18a35495a6aef229e491b39adc7e2cd32906ed9997ca13a489801a7138ec",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "upstreamSha256": "34117e5352d4cc9b49a73546ae39bcd15887f82eedecb13a2414003f35b83db5",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "upstreamSha256": "7f124961e74c3b7cfb5014c0d3a99be1b232fd668e2e3a328e25008131334a2f",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/collapsible.tsx",
+      "upstreamSha256": "c6598e5584f4258b5d9fefadbc5ad6a66888ad58729f4b634a0bb2d9c513188b",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "upstreamSha256": "b4e6249500adeffb386ce2dda7e8f26def9814b49970ebb14a3c49fc7878cf32",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "upstreamSha256": "eccb962c23df64df0357fcebb932623a98f4a6d4efd460b712a503aad8c28d18",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/field-error.tsx",
+      "upstreamSha256": "f4b66a5a7028cb97d28bcf25c9bc4f8d70f669587958366ebed63be2cdfd5f24",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/form-control.ts",
+      "upstreamSha256": "b0ac002e1845451564e9f6edd561e424716e35749706673347868c95faf861d5",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "upstreamSha256": "34e767fe38ae1377f4949f1f99be71c824d6d257ffac204b4c343accec01a115",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/password-input.tsx",
+      "upstreamSha256": "839eb8ee6c10e1a747c7324e74d433d4c6242263befb9cd41f451cbcf79e742f",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/popover.tsx",
+      "upstreamSha256": "bd28b3b598540becd9185ed2e7b15fbacbf57b8c06e4fc8f028c40521f3d5291",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/radio-group.tsx",
+      "upstreamSha256": "f0bf81ba01327b430f45060bf717371e24e16d33b8b83b72d94c7c4f91b0b31d",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "upstreamSha256": "bd5148c4b3a093bfedd790b8f461749a45fdf8a68d49dfd32475b768748ed5e9",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/separator.tsx",
+      "upstreamSha256": "342987b24f535cd27920f8f31f52dd193e918c48590c7e406e26f432bd1a747c",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "upstreamSha256": "e3bd46b60fec62fbe72b7c9a22da75206d507d70700e976fb45778be250d0822",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "upstreamSha256": "099c7249ba1653441acd9bd28b9278d89002612ae25871fc0ccbad945d12b158",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/table.tsx",
+      "upstreamSha256": "e492f9b9367b938eba490d9d539076f02203b3e73eaa661b15e6b7dca8265f59",
+      "adaptations": []
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "upstreamSha256": "1edfe222d02d119b69aa53a890b56e0360eabaed210c6ea1886a860248d8e428",
+      "adaptations": []
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "upstreamSha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
+      "adaptations": []
+    }
+  ],
+  "styles": {
+    "source": "src/app/globals.css",
+    "adaptations": [
+      "Extracted root variables into tokens.css",
+      "Retained Tailwind theme mappings and native date affordance",
+      "Excluded supplier layout, business styles and prototype animations",
+      "Added generic reduced-motion handling"
+    ]
+  },
+  "panelExtraction": {
+    "sourceProject": "ipsos-supplier-site",
+    "sourceCommit": "7b1baf48065f8a5aee783c05cbea4999330336a1",
+    "date": "2026-12-01",
+    "workingTree": "clean at extraction verification",
+    "files": [
+      {
+        "path": "src/components/ui/horizontal-panels.tsx",
+        "upstreamSha256": "6ec51d2778383b4339da066e848d3ab6c9dc25a9df50e8b759d8a4bb5ed4bbd5"
+      },
+      {
+        "path": "src/components/ui/horizontal-panels.module.css",
+        "upstreamSha256": "f2380ceea8ba1fbf42e98338bd4188483cfee1f786f8642f4d52d36b1672ca56"
+      }
+    ],
+    "adaptations": [
+      "Documented in docs/PANELS.md",
+      "Container-space fallback, divider-aware sizing, inert collapsed content and focus restoration",
+      "Extracted pure sizing helper; kept original names and primary configurations"
+    ]
+  },
+  "pageWidthExtraction": {
+    "sourceProject": "ipsos-supplier-site",
+    "sourceCommit": "7b1baf48065f8a5aee783c05cbea4999330336a1",
+    "date": "2026-12-01",
+    "files": [
+      {
+        "path": "src/components/portal/portal-width.tsx",
+        "upstreamSha256": "babac0cd273478befff6508aff14205521a13779622103907c9a23f60202abd6"
+      }
+    ],
+    "adaptations": [
+      "Generic PageWidth names, configurable application storage key and standard width",
+      "Session fallback scoped per storage key; same-tab and cross-tab notifications retained",
+      "Added PageWidthContent and ApplicationShell starting block"
+    ]
+  }
+}

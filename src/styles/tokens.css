@@ -1,0 +1,22 @@
+/* Ipsos UI Kit: framework-independent light theme. */
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --primary: #174ea6;
+  --primary-foreground: #ffffff;
+  --muted: #eef2f7;
+  --muted-foreground: #536176;
+  --border: #d8dee8;
+  --ring: #174ea6;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+  --accent: #eef2f7;
+  --accent-foreground: #172033;
+  --secondary: #eef2f7;
+  --secondary-foreground: #172033;
+  --input: #b8c3d2;
+  --destructive: #be123c;
+}

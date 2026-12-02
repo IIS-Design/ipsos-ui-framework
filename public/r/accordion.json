@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "accordion",
+  "description": "Ipsos UI Kit 0.10.0. Light corporate theme, React and Tailwind 4.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.61.0",
+    "radix-ui@^1.8.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { Accordion as AccordionPrimitive } from \"radix-ui\";\nimport { ChevronDown } from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const Accordion = AccordionPrimitive.Root;\nexport function AccordionItem({\n  className,\n  ...props\n}: ComponentProps<typeof AccordionPrimitive.Item>) {\n  return (\n    <AccordionPrimitive.Item\n      data-slot=\"accordion-item\"\n      className={cn(\"border-b\", className)}\n      {...props}\n    />\n  );\n}\nexport function AccordionTrigger({\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof AccordionPrimitive.Trigger>) {\n  return (\n    <AccordionPrimitive.Header className=\"flex\">\n      <AccordionPrimitive.Trigger\n        data-slot=\"accordion-trigger\"\n        className={cn(\n          \"group flex flex-1 items-center justify-between gap-4 rounded-sm py-4 text-left text-sm font-semibold outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50\",\n          className,\n        )}\n        {...props}\n      >\n        <span className=\"min-w-0\">{children}</span>\n        <ChevronDown\n          aria-hidden=\"true\"\n          className=\"size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none\"\n        />\n      </AccordionPrimitive.Trigger>\n    </AccordionPrimitive.Header>\n  );\n}\nexport function AccordionContent({\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof AccordionPrimitive.Content>) {\n  return (\n    <AccordionPrimitive.Content\n      data-slot=\"accordion-content\"\n      className={cn(\"overflow-hidden text-sm text-muted-foreground\", className)}\n      {...props}\n    >\n      <div className=\"pb-4 leading-relaxed\">{children}</div>\n    </AccordionPrimitive.Content>\n  );\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "type": "registry:file",
+      "target": "src/styles/tokens.css",
+      "content": "/* Ipsos UI Kit: framework-independent light theme. */\n:root {\n  color-scheme: light;\n  --background: #f8fafc;\n  --foreground: #172033;\n  --card: #ffffff;\n  --card-foreground: #172033;\n  --primary: #174ea6;\n  --primary-foreground: #ffffff;\n  --muted: #eef2f7;\n  --muted-foreground: #536176;\n  --border: #d8dee8;\n  --ring: #174ea6;\n  --popover: #ffffff;\n  --popover-foreground: #172033;\n  --accent: #eef2f7;\n  --accent-foreground: #172033;\n  --secondary: #eef2f7;\n  --secondary-foreground: #172033;\n  --input: #b8c3d2;\n  --destructive: #be123c;\n}\n"
+    },
+    {
+      "path": "src/styles/ui.css",
+      "type": "registry:file",
+      "target": "src/styles/ui.css",
+      "content": "@import \"tailwindcss\";\n@import \"./tokens.css\";\n@custom-variant dark (&:where(.dark, .dark *));\n@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-border: var(--border);\n  --color-ring: var(--ring);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-input: var(--input);\n  --color-destructive: var(--destructive);\n  --font-sans: Arial, Helvetica, sans-serif;\n}\n\n@layer base {\n  * {\n    border-color: var(--border);\n  }\n  body {\n    margin: 0;\n    color: var(--foreground);\n    background: var(--background);\n    font-family: Arial, Helvetica, sans-serif;\n    font-size: 14px;\n    line-height: 1.5;\n  }\n  :focus-visible {\n    outline: 3px solid var(--ring);\n    outline-offset: 2px;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\n  select:not(:disabled) {\n    cursor: pointer;\n  }\n}\n.portal-date-input {\n  position: relative;\n  display: block;\n}\n.portal-date-input::-webkit-calendar-picker-indicator {\n  position: absolute;\n  top: 0;\n  right: 0;\n  width: 2.5rem;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n"
+    }
+  ]
+}
